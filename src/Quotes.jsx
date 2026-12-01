@@ -12,7 +12,9 @@ export default function Quotes() {
             setLoading(true);
             setError(null);
 
-            const response = await fetch('/api/random-joke');
+            const response = await fetch(
+                'https://v2.jokeapi.dev/joke/Any?type=single'
+            );
 
             if (!response.ok) {
                 throw new Error("Failed to fetch joke");
