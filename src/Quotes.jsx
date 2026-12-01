@@ -49,7 +49,7 @@ export default function Quotes() {
                 onClick={fetchJoke}
                 disabled={loading}
             >
-                Fetch joke
+                {loading ? "Fetching..." : "Fetch joke"}
             </button>
 
             {error && <p>{error}</p>}
