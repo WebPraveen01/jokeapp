@@ -19,6 +19,9 @@ export default function Quotes() {
             }
 
             const data = await response.json();
+            if (data.error || typeof data.joke !== "string") {
+                throw new Error("Invalid joke response");
+            }
             setRandomJoke(data);
 
         } catch (err) {
@@ -53,8 +56,7 @@ export default function Quotes() {
 
             {randomJoke && (
                 <div>
-                    <p>{randomJoke.setup}</p>
-                    <p>{randomJoke.punchline}</p>
+                    <p>{randomJoke.joke}</p>
                 </div>
             )}
 

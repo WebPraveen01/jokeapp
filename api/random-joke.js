@@ -5,7 +5,7 @@ export default async function handler(request, response) {
 
     try {
         const jokeResponse = await fetch(
-            'https://official-joke-api.appspot.com/random_joke'
+            'https://v2.jokeapi.dev/joke/Any?type=single'
         );
 
         if (!jokeResponse.ok) {

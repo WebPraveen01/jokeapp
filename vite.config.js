@@ -7,9 +7,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api/random-joke': {
-        target: 'https://official-joke-api.appspot.com',
+        target: 'https://v2.jokeapi.dev',
         changeOrigin: true,
-        rewrite: () => '/random_joke',
+        rewrite: () => '/joke/Any?type=single',
       },
     },
   },
